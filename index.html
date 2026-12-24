@@ -3870,6 +3870,47 @@ dialog.fp-help .switch small { font-size: 1rem; line-height: 1.35; } dialog.fp-h
 .jn-tag.self { border-color: var(--line); }
 .jn-tag.sub span + span::before { content: '· '; }
 .jn-wayc { padding: 0 8px; border-left: 2px solid var(--line); border-right: 2px solid var(--line); }
+/* 넓고 낮은 창에서 답 단추가 밀지 않아도 모두 보이게 (전자칠판 확대 150~200%, 눕힌 태블릿, 크롬북) */
+@media (min-width: 900px) and (min-height: 440px) and (max-height: 800px) {
+  .sea-act { width: min(940px, calc(100vw - 20px)); max-height: calc(100vh - 16px); }
+  .sea-act[open] { margin-bottom: 8px; }
+  .sea-act .sea-dlg-h { padding: 6px 8px 6px 18px; }
+  .sea-act .sea-dlg-b { padding: 10px 16px; gap: 10px; }
+  .sea-act .sea-dlg-f { padding: 6px 14px 10px; }
+  .sea-act .sea-act-q.tall { flex-direction: row; text-align: left; }
+  .sea-act .sea-act-q.tall > :first-child { flex: none; width: clamp(96px, calc(100vh - 8.5rem - 278px), 230px); height: clamp(96px, calc(100vh - 8.5rem - 278px), 230px); }
+  .sea-act .sea-act-q.clue { flex-direction: row; align-items: center; }
+  .sea-act .sea-act-q.clue .sea-chip { flex: none; }
+  .sea-act .sea-act-q.clue .sea-act-ask { flex: 1 1 0; padding: 8px 14px; line-height: 1.45; }
+  .sea-act .sea-act-ask { line-height: 1.35; }
+  .sea-act .sea-act-qt { gap: 4px; }
+  .sea-act .sea-act-qt [class$="-scene"] { font-size: 1.15rem; line-height: 1.35; }
+  .sea-act .sea-act-mic { grid-auto-flow: column; justify-content: center; align-items: center; gap: 12px; }
+  .sea-act .sea-act-opts.names { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .sea-act .sea-act-opts[class*="-says"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sea-act .sea-act-pics .sea-card .sea-pic { width: clamp(84px, calc(100vh - 9rem - 240px), 150px); }
+  .sea-act .sea-slots, .sea-act .sea-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sea-act[data-kind="game"] .sea-act-q .sea-pic { display: none; }
+  .sea-act[data-kind="game"] .sea-act-qt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .sea-act .sea-opt, .sea-act .sea-tile, .sea-act .sea-slot { font-size: 1.15rem; }
+  /* 맞음, 틀림 표시가 새 줄을 만들어 단추를 밀어 내리지 않게 오른쪽에 붙임 */
+  .m3-root .sea-act .sea-opt.m3-o { position: relative; }
+  .m3-root .sea-act .sea-opt.m3-o::after { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); }
+}
+@media (min-width: 900px) and (min-height: 440px) and (max-height: 620px) {
+  .sea-act .sea-act-or, .sea-act .sea-act-how { display: none; }
+  .sea-act .sea-act-q.tall > :first-child { width: clamp(96px, calc(100vh - 8.5rem - 232px), 230px); height: clamp(96px, calc(100vh - 8.5rem - 232px), 230px); }
+  /* 자리에 놓은 그림은 작게, 아직 고를 그림은 그대로 */
+  .sea-act .sea-slot.full { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 4px 8px; }
+  .sea-act .sea-slot.full i { width: 32px; height: 32px; font-size: 1rem; }
+  .sea-act .sea-dlg-b { gap: 8px; }
+  .tw-root .sea-act .sea-slot.full { position: relative; grid-template-columns: minmax(0, 1fr); }
+  .tw-root .sea-act .sea-slot.full i { position: absolute; left: 8px; top: 6px; }
+  .tw-root .sea-act .gh-slot .gh-life-t { gap: 4px; }
+  .tw-root .sea-act .gh-slot .gh-life-pic { width: 46px; height: 46px; border-radius: 12px; }
+  .gd-root .sea-act .gh-slot .gh-life-t { gap: 6px; }
+  .gd-root .sea-act .gh-slot .gh-life-pic { width: 34px; height: 34px; border-radius: 10px; }
+}
 </style>
 </head>
 <body>
