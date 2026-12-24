@@ -2339,6 +2339,8 @@ dialog.fp-help .switch small { font-size: 1rem; line-height: 1.35; } dialog.fp-h
 .gh-root .sea-joy { background: rgba(30, 59, 44, .32); box-shadow: 0 0 0 3px rgba(16, 38, 26, .5); } .gh-root .sea-joy.on { background: rgba(30, 59, 44, .5); }
 .gh-root .sea-pic { background: var(--sky); } .gh-root .sea-g-name { color: #0E2A14; }
 .gh-root .sea-card, .gh-root .sea-star, .gh-root .sea-slot { background: #F2F5EC; } .gh-root .sea-star.on { background: #FFF6CF; } .gh-root .sea-card.on, .gh-root .sea-slot.full { background: #fff; } .gh-root .sea-card.sel { background: var(--sun); }
+/* 차례 놓기: 맞은 자리는 초록, 틀린 자리는 빨강. 위의 흰 바탕이 색을 덮어 "빨간 자리"가 보이지 않던 것을 고침 */
+.gh-root .sea-slot.full.ok { background: #BFF0CF; } .gh-root .sea-slot.full.no { background: #FFD4CC; }
 .gh-root .sea-card .sea-pic { background: #D3DBCC; } .gh-root .sea-card.on .sea-pic { background: var(--sky); }
 .gh-root .sea-dlg { border-color: var(--ink); color: var(--ink); box-shadow: 0 8px 0 var(--edge); }
 .gh-root .sea-dlg::backdrop { background: rgba(16, 38, 26, .62); }
