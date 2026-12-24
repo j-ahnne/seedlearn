@@ -7,7 +7,7 @@
 <title>SeeD Learn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
 <style>
 :root { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 /* SeeD Learn — SeeD가 만든 학습 플랫폼, 모든 학습자를 위한 교육 (마음 팔레트 형식)
@@ -3873,6 +3873,30 @@ dialog.fp-help .switch small { font-size: 1rem; line-height: 1.35; } dialog.fp-h
 </style>
 </head>
 <body>
+<script>
+/* 받는 중, 오래 걸림, 시작하지 못함을 알립니다. 오래된 브라우저도 읽도록 옛 문법으로 씁니다. */
+(function () {
+  var ALL = {
+    ko: ['받는 중이에요. 조금만 기다려 주세요.', '받는 데 시간이 걸리고 있어요. 그대로 기다려도 돼요. 멈춘 것 같으면 다시 받아 주세요.', '이 기기에서 시작하지 못했어요. 선생님께 알려 주세요.', '다시 받기'],
+    en: ['Loading. Please wait a moment.', 'This is taking a while. You can keep waiting. If it looks stuck, try again.', 'It could not start on this device. Please tell your teacher.', 'Try again'],
+    es: ['Cargando. Espera un momento.', 'Está tardando. Puedes seguir esperando. Si parece detenido, inténtalo otra vez.', 'No se pudo abrir en este dispositivo. Avisa a tu docente.', 'Intentar otra vez']
+  };
+  var lang = (navigator.language || 'ko').slice(0, 2), T = ALL[lang] || ALL.en, t0 = new Date().getTime(), now = -1;
+  var box = document.createElement('div'), msg = document.createElement('span'), btn = document.createElement('button');
+  box.id = 'boot'; box.setAttribute('lang', ALL[lang] ? lang : 'en'); msg.setAttribute('role', 'status');
+  box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:14px;text-align:center;font-size:20px;line-height:1.5;background:#233029;color:#fff';
+  btn.type = 'button'; btn.appendChild(document.createTextNode(T[3])); btn.onclick = function () { location.reload(); };
+  btn.style.cssText = 'display:none;margin-left:12px;font-size:20px;min-height:52px;padding:0 20px;background:#fff;color:#233029;border:0;border-radius:12px';
+  box.appendChild(msg); box.appendChild(btn); document.body.appendChild(box);
+  function say(n) { if (now === n) return; now = n; msg.innerHTML = ''; msg.appendChild(document.createTextNode(T[n])); if (n) btn.style.display = 'inline-block'; }
+  say(0);
+  var timer = setInterval(function () {
+    if (window.SEED_READY) { clearInterval(timer); if (box.parentNode) box.parentNode.removeChild(box); }
+    else if (document.readyState !== 'loading') { clearInterval(timer); say(2); }
+    else if (new Date().getTime() - t0 > 30000) say(1);
+  }, 500);
+})();
+</script>
 <div class="app" id="app" data-screen="home" data-guide="off" data-captions="on">
   <header class="top">
     <button class="brand" id="btnHome" type="button" aria-label="SeeD Learn, 처음 화면으로">
@@ -42477,6 +42501,7 @@ window.addEventListener('unhandledrejection', e => { try { const r = e.reason; t
 window.SEED_DEBUG = { Caps, Inp, CO, KM, Judge, Reco, Media, Heard, Seq, Nav, go, selectTopic, card: () => card, resetCard: () => { card = newCard(card); renderSteps(); renderRail(); }, village: () => village, wall: () => wall, persist, renderWall, S: () => S, mind: () => mind, openAvatar, SHOP: () => SHOP, FARM: () => FARM, BAKERY: () => BAKERY, FarmCam: () => FarmCam, FarmMic: () => FarmMic, Vision: () => Vision, TICKET: () => TICKET, CAFE: () => CAFE, LAB: () => LAB, SEA: () => SEA, GREEN: () => GREEN, GARDEN: () => GARDEN, TOWER: () => TOWER, MARKET: () => MARKET, MATH3: () => MATH3, FACTORY: () => FACTORY, OBSERV: () => OBSERV, HYDRO: () => HYDRO, SONIC: () => SONIC, DESK: () => DESK, MIND3: () => MIND3, OPERA: () => OPERA, MU: { store: MU, play: MuPlay, synth: MuSynth, bus: MuBus, concepts: MU_CONCEPTS, order: MU_ORDER, tab: () => muTab, setTab: setMuTab, state: () => ({ tab: muTab, sub: muSub, con: muCon, draft: muDraft, sel: muSel, how: muHow, mode: muMode, rec: !!muRec, take: !!muTake, jam: muJam, now: muNow, playing: MuPlay.on, body: MuBody.on, mic: MuMic.on, bandBody: muBandIn.body, bandVoice: muBandIn.voice }), gen: muGen, bar: muBar, hit: muHit, encode: muEncode, decode: muDecode, get: muGet, clean: muClean, concert: muConcert, quiet: quietMusic, newTune: muNewTune, render: muRenderAll }, MP: { tab: () => mindTab, setTab: setMindTab, strike: mpStrike, quiet: quietMind, steps: mpSteps, renderMood, sound: MpSound, bus: MpBus, breathing: () => ({ on: mpBreathing, phase: mpPhase, blow: mpBlowOn }), hunt: () => !!mpHuntTimer, rec: () => Rec.busy(), wallTab: t => { wallTab = t; }, how: () => mpHow, perf: () => !!mindPerf, image: c => mpCardImage(c), speech: c => mindSpeech(c), html: (c, mini) => mindCardHTML(c, mini), view: c => mpV(c) }, Account, Log, log: () => jlog, prog: () => prog, days: () => days, profile: () => profile, renderJourney, enterAccount, loadState, I18N, setLang, lang: () => LANG, Voice, Stt, helpAnswer, topics: () => TOPICS };   // 자동 검사용 손잡이
 
 })();
+window.SEED_READY = true;   /* 여기까지 읽히면 시작하기가 움직인다. 받는 중 안내가 사라진다 */
 </script>
 </body>
 </html>
